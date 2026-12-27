@@ -4,6 +4,12 @@ A small, single-file cursor customizer for Windows. Pick a style, change its col
 
 ![Pointora window](docs/ekran.png)
 
+## Animated styles
+
+The arrow really moves on your desktop. Windows plays the animation itself, so the app does not need to stay open.
+
+![Eight animated cursor styles: Rainbow, Pulse, Aurora, Gold, Ember, Electric, Chrome, and Disco](docs/efektler.gif)
+
 ## Features
 
 - 24 ready-made styles: simple, colorful, and animated
@@ -66,6 +72,7 @@ You only need Python 3. If the compiler (`ziglang`) is missing, `build.bat` inst
 | `build.bat` | `build\Pointora.exe` |
 | `build.bat test` | Runs the checks (does not touch your cursor settings) |
 | `build.bat onizleme` | Image of all styles: `build\onizleme.png` |
+| `build.bat gif` | Recreates the animated styles image: `docs\efektler.gif` (installs Pillow if missing) |
 | `build.bat yayin` | Release files: `build\yayin` |
 
 When a tag such as `v1.0.0` is pushed, GitHub Actions builds the app, runs the checks, and adds the files to Releases.

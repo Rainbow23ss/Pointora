@@ -8,6 +8,7 @@ if not exist build mkdir build
 set "LIBS=-lgdiplus -lgdi32 -luser32 -ladvapi32 -lcomdlg32 -lshell32 -lole32 -ldwmapi"
 set "FLAGS=-target x86_64-windows-gnu -Os -s -std=c++17 -Wno-everything"
 if /i "%~1"=="onizleme" goto preview
+if /i "%~1"=="gif" goto gif
 if /i "%~1"=="test" goto test
 %PY% -m ziglang rc app.rc build\app.res || goto err
 %PY% -m ziglang c++ %FLAGS% imlec.cpp build\app.res -o build\Pointora.exe -Wl,--subsystem,windows %LIBS% || goto err
@@ -25,6 +26,13 @@ exit /b 0
 %PY% -m ziglang c++ %FLAGS% tools\onizleme.cpp -o build\onizleme.exe %LIBS% || goto err
 build\onizleme.exe build\onizleme.png || goto err
 echo Hazir: build\onizleme.png
+exit /b 0
+:gif
+%PY% -c "import PIL" >nul 2>nul || %PY% -m pip install --user pillow || goto err
+%PY% -m ziglang c++ %FLAGS% tools\gif.cpp -o build\gif.exe %LIBS% || goto err
+build\gif.exe || goto err
+%PY% tools\gif.py || goto err
+echo Hazir: docs\efektler.gif
 exit /b 0
 :test
 %PY% -m ziglang c++ %FLAGS% tools\test.cpp -o build\test.exe %LIBS% || goto err
