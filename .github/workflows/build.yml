@@ -35,4 +35,4 @@ jobs:
         shell: cmd
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create %GITHUB_REF_NAME% build/yayin/Pointora.exe build/yayin/SHA256.txt --repo %GITHUB_REPOSITORY% --title "Pointora %GITHUB_REF_NAME%" --generate-notes
+        run: gh release create %GITHUB_REF_NAME% build/yayin/Pointora.exe build/yayin/SHA256.txt --repo %GITHUB_REPOSITORY% --title "Pointora %GITHUB_REF_NAME%" --notes-file RELEASE_NOTES.md

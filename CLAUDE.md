@@ -10,7 +10,7 @@ Sistemi yormamalı: arka plan işlemi, servis, zamanlayıcı ya da kanca yok. Pr
 - `build.bat onizleme` → `build\onizleme.png`: tüm stiller × 17 imleç, altında hareketli okların kareleri. Çizime dokunan her değişiklikten sonra üret ve bak. Ayarları değiştirmez.
 - `build.bat test` → `tools\test.cpp`: kategori sayıları, tıklama noktaları, `.ani` yapısı, kayıtlı stiller, düğme yerleşimi, tema kontrastı, klavye. İmleç ayarına dokunmaz. Şekil, stil ya da kayıt biçimi değişince çalıştır.
 - `build.bat gif` → `docs\efektler.gif`: README'deki hareketli stiller (`tools\gif.cpp` kareleri çizer, `tools\gif.py` Pillow ile birleştirir). Hareketli stil, hareket ya da hız değişince yenile.
-- `build.bat yayin` → `build\yayin`: exe + `SHA256.txt`. `.github/workflows/build.yml` `v*` etiketinde aynı komutu çalıştırıp Releases'a ekler. Sürüm numarası `app.rc` içinde.
+- `build.bat yayin` → `build\yayin`: exe + `SHA256.txt`. `.github/workflows/build.yml` `v*` etiketinde aynı komutu çalıştırıp Releases'a ekler. Sürüm numarası `app.rc` içinde; sürüm notları `RELEASE_NOTES.md` (her sürümde yenile).
 - Her exe derlemesinden sonra `tools\gizlilik.py` kişisel iz arar (kullanıcı adı, bilgisayar adı, klasör yolu); bulursa derleme hata verir.
 - Derleme "erişim engellendi" derse program açıktır; kapat.
 
