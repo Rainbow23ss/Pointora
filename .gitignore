@@ -1,0 +1,7 @@
+build/
+*.exe
+*.pdb
+__pycache__/
+.vs/
+.vscode/
+.claude/

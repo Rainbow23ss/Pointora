@@ -1,0 +1,38 @@
+name: Derleme
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write   # yalnızca etikette Releases'a dosya eklemek için
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Denetimler
+        shell: cmd
+        run: call build.bat test
+      - name: Derle
+        shell: cmd
+        run: call build.bat yayin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Pointora
+          path: build/yayin/
+      - name: Yayımla
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: cmd
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create %GITHUB_REF_NAME% build/yayin/Pointora.exe build/yayin/SHA256.txt --repo %GITHUB_REPOSITORY% --title "Pointora %GITHUB_REF_NAME%" --generate-notes
